@@ -2,6 +2,7 @@
 
 Apply the Core Rule in `SKILL.md` after resolving these boundary cases:
 
+- A postmortem is warranted only when the root cause is reusable or spans modules; a one-off local defect belongs in the changelog.
 - For mixed feature and fix work, use the primary reason the task exists.
 - A failing test qualifies when it exposes a real behavior defect; test maintenance alone does not.
 - Refactoring, polish, formatting, and renaming qualify only when the primary goal is restoring expected behavior.

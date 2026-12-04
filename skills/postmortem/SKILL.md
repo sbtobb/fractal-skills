@@ -4,7 +4,7 @@ description: "Load when bugfix, regression, incident, or reliability work should
 license: "Apache-2.0"
 metadata:
   author: "yaukwan"
-  version: "1.5"
+  version: "1.6"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 ## Core Rule
 
-When the primary nature of the task is **defect correction** rather than pure feature work, a postmortem must be produced.
+Produce a postmortem when the primary nature of the task is **defect correction** and the root cause is reusable or crosses module boundaries. When the fix is local and the root cause is not reusable, record the change in the changelog instead of a postmortem.
 
 ## Workflow
 

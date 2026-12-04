@@ -5,13 +5,17 @@ license: "Apache-2.0"
 disable-model-invocation: true
 metadata:
   author: "yaukwan"
-  version: "2.4"
+  version: "2.5"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
 # Fractal Sync
 
 Synchronize code and documentation as two views of one system. A change is complete only when the machine view and semantic map describe the same current truth.
+
+## Code-First Gate
+
+Apply the Code-First Gate (`skill-design-guidelines`) before writing documentation: if a type, interface, lint rule, or test already expresses the changed fact, update that code and its anchor instead of adding prose. Write prose only for intent or contracts code cannot express.
 
 ## Write Eligibility
 
@@ -49,7 +53,7 @@ An artifact that exists is maintained. A new artifact needs a request.
 
 ### Code to documentation
 
-Treat implementation changes as evidence, not automatic design authority. Update the semantic map when the intended contract changed; leave it unchanged for internal work that preserves the contract.
+Treat implementation changes as evidence, not automatic design authority. Update the semantic map when the intended contract changed; leave it unchanged for internal work that preserves the contract. When code, types, or tests already express the change, record the code anchor and do not add prose that restates it.
 
 ### Documentation to code
 
@@ -67,6 +71,7 @@ When the user asks for a drift report, audit, or health check instead of a sync,
 2. Read the Canonical References for each layer in scope, then read current truth as in Workflow step 2. No task outcome applies.
 3. Check every claim in each manifest, header, and root section against current code, including a module, path, or responsibility that the artifact should list and does not. For each `docs/` document, check only that it sits in the lane that fits its kind. Its name and frontmatter are not drift, because those conventions apply only to new documents. Do not verify the claims in its content; they belong to the skill that produced it.
 4. Report each mismatch as `drift`: its path, owning layer or `docs/` lane, the documented statement, the conflicting or missing fact, and the write a sync would make. Name the stale side when the evidence shows it; otherwise state the question that decides it. Report the number of artifacts checked without drift for each layer and for `docs/`, counting each root section as one artifact.
+5. For each drift class that can be detected mechanically, name the executable check that would catch it (a drift gate) and recommend registering it in CI, so a repeated manual pass becomes a fail-closed check.
 
 Complete when every artifact in scope was checked and no file changed.
 
@@ -88,6 +93,7 @@ The protocol references are the single source of truth for schema meaning. Rende
 - Moved or removed entities leave no stale indexes or navigation entries, including no stale
   reference to a renamed or removed `decision-*` slug.
 - The final report covers both the machine view and semantic map.
+- Each changed contract is backed by a code anchor or covered by an executable drift check; prose alone does not complete a sync.
 
 ## Boundaries
 
