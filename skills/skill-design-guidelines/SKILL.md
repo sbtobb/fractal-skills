@@ -4,13 +4,23 @@ description: Load when creating, editing, reviewing, or validating Agent Skills.
 license: Apache-2.0
 metadata:
   author: Alma
-  version: "2.0.0"
+  version: "2.1.0"
   sources: "Perplexity: Designing, Refining, and Maintaining Agent Skills; Matt Pocock: writing-great-skills (MIT)"
 ---
 
 # Skill Design Guidelines
 
 Design skills for stable decisions and execution paths. Outputs can vary with the task.
+
+## Code-First Gate
+
+Before writing any prose artifact, answer these questions in order:
+
+1. Can a type, interface, lint rule, or test express this fact? If yes, change the code and record the code anchor. Do not write prose for it.
+2. If not, is the fact an intent, tradeoff, or boundary that code cannot express? If yes, write the minimum prose and name the code it constrains.
+3. If the text only restates current code, do not write it. Record `code already expresses it` and stop.
+
+A document that only restates code structure is incomplete, not a deliverable.
 
 ## Authoring process
 
@@ -101,6 +111,7 @@ Completion criterion: Each case has an observed result or an explicit walkthroug
 
 Apply the token cost review below.
 Remove stale rules.
+Remove any instruction whose removal leaves observed behavior unchanged; treat ablation on representative tasks as the admission test.
 
 State the required behavior.
 Retain prohibitions for hard guardrails, paired with the required alternative.
@@ -155,8 +166,7 @@ Use these assets when their format is useful:
 - `assets/review-rubric.md` for a scored review.
 
 Read `references/anti-patterns.md` to diagnose excessive length, invocation errors, or inconsistent execution.
-Read `references/perplexity-original-article.md` only to check source wording or provenance.
-The source article does not define current repository policy.
+Source attribution is kept in the frontmatter `metadata.sources`; no source article ships with the skill.
 
 ## Structural validator
 

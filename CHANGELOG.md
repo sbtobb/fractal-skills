@@ -6,6 +6,43 @@ All notable changes to the fractal-skills collection are documented here.
 
 ## [Unreleased]
 
+### code-first skill contracts (behavior change)
+
+Shift the skills from producing prose authority parallel to code toward code-anchored contracts and machine checks, so future agents stop writing documents that drift.
+
+- Added a shared **Code-First Gate** to `skill-design-guidelines`, referenced from `fractal-agents-fill` and `fractal-sync`: express a fact as a type, interface, lint rule, or test when possible; write prose only for intent code cannot express. A contract that only restates code structure is incomplete.
+- `decision-capture` gained an **ENFORCE** action: a mechanically checkable decision becomes a lint rule, test, or generator with a one-line rationale, not a prose decision skill.
+
+#### fractal-agents-fill (3.3 → 3.4)
+
+- Applies the Code-First Gate. Completion now requires a code anchor (path or symbol) or an explicit non-code intent.
+- Project mode defaults to no creation: a discovered module is written only with a `requested`, `confirmed`, or `existing` basis.
+- Now user-invoked (`disable-model-invocation: true`) so an agent cannot self-trigger bulk manifest writing.
+
+#### fractal-sync (2.4 → 2.5)
+
+- Applies the Code-First Gate; when code, types, or tests already express a change, record the anchor instead of prose.
+- Report-only mode names an executable drift gate for each mechanically detectable drift class and recommends registering it in CI.
+- Completion requires a code anchor or an executable drift check.
+
+#### decision-capture (2.3 → 2.4)
+
+- Added the ENFORCE action and a rule to prefer a machine check over a prose decision skill.
+- `ENFORCE` requires authorization and a passing check; other write actions keep Sync proof.
+
+#### postmortem (1.5 → 1.6)
+
+- Produce a postmortem only for a reusable or cross-module root cause; a one-off local defect is recorded in the changelog.
+
+#### fractal-setup (2.1 → 2.2)
+
+- Documented that the five lanes are on-demand containers; create them empty and never pre-populate a lane.
+
+#### skill-design-guidelines (2.0.0 → 2.1.0)
+
+- Added the Code-First Gate and an ablation admission rule to pruning.
+- Moved the Perplexity source article out of the skill load path to `docs/research/`; attribution stays in `metadata.sources`. Removed the unused `README.md`.
+
 ### scope gate removal (breaking)
 
 - Removed the project-local `fractal-scope` runtime: the embedded template, `config.yaml`,

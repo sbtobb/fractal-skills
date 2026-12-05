@@ -4,7 +4,7 @@ description: "Load when bootstrapping a project's fractal `docs/` layout or addi
 license: "Apache-2.0"
 metadata:
   author: "yaukwan"
-  version: "2.1"
+  version: "2.2"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
@@ -60,6 +60,7 @@ This is compatibility guidance, not enforcement. It affects skills that read `do
 ## Gotchas
 
 - Setup creates no L2 manifest and no L3 header
+- The five lanes are on-demand containers; create them empty and never pre-populate a lane that no real document needs
 - Do not run in non-project directories (e.g. home, tmp)
 - `docs/decisions/` is intentionally absent — decisions live as `.agents/skills/decision-*/`, and retired ones as `docs/archive/decisions/{slug}.md` tombstones
 - Do not create `CONTEXT.md`; fractal-managed domain language lives in L2 `AGENTS.md > Language`

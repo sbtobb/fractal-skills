@@ -4,7 +4,7 @@ description: "Load when checking or changing current design authority in fractal
 license: "Apache-2.0"
 metadata:
   author: "yaukwan"
-  version: "2.3"
+  version: "2.4"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
@@ -48,12 +48,14 @@ keeps no decision skills and stop without proposing one.
 ## Action matrix
 
 This table is the authority for action selection, effects, and completion. Return exactly
-one primary action. Every action whose Writes column is not `None` requires Authorization
-and Sync proof; the read-only actions require neither mutation nor retirement checks.
+one primary action. Every action whose Writes column is not `None` requires Authorization;
+`ENFORCE` also requires a passing check, and every other write action requires Sync proof.
+The read-only actions require neither mutation nor retirement checks.
 
 | Action | Choose when | Writes | Completion evidence |
 | --- | --- | --- | --- |
 | `CURRENT` | Existing authority is accurate and sufficient. | None | Relevant skills checked; no unresolved drift or competing authority. |
+| `ENFORCE` | The decision is mechanically checkable (naming, format, dependency direction) and needs no prose judgment. | Add or update the machine check (lint rule, test, or generator); record a one-line rationale, no decision skill. | The check fails on violation, and the rationale names where the check lives and the code it constrains. |
 | `CREATE` | Admitted design truth has no existing owner. | Create a decision skill. | New authority covers the confirmed scope. |
 | `UPDATE` | An existing decision's core truth holds but its details need correction. | Update that skill and its routing. | Content and description reflect the confirmed truth. |
 | `SUPERSEDE` | A materially changed decision replaces an existing authority. | Create the successor; retire the old skill with a tombstone; rewrite references. | One active successor; retired references resolve to it. |
@@ -63,6 +65,8 @@ and Sync proof; the read-only actions require neither mutation nor retirement ch
 
 Rejecting a proposal leaves existing skills untouched. If an existing skill itself needs
 retirement, select `ARCHIVE` or the applicable replacement action instead.
+
+Prefer `ENFORCE` over a prose decision skill when the constraint is mechanically checkable. A check that fails on violation outranks a paragraph that describes it.
 
 ## Authorization
 

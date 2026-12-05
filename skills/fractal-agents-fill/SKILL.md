@@ -2,15 +2,20 @@
 name: "fractal-agents-fill"
 description: "Load when extracting, creating, or refreshing module contracts in local `AGENTS.md` files from a target project path, including one specified module or project-wide module discovery. Do not load for bootstrap, ordinary code/document synchronization, decision lifecycle, or report-only audits."
 license: "Apache-2.0"
+disable-model-invocation: true
 metadata:
   author: "yaukwan"
-  version: "3.3"
+  version: "3.4"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
 # Fractal Agents Fill
 
 Extract current module contracts from code and project knowledge, then write them into the corresponding Level 2 `AGENTS.md` files.
+
+## Code-First Gate
+
+Apply the Code-First Gate (`skill-design-guidelines`) before writing a manifest: express each contract as a code anchor where code, types, tests, or configuration already carry it; write prose only for ownership intent, constraints, and vocabulary that code cannot express. A manifest that only restates code structure is incomplete.
 
 ## Inputs and mode
 
@@ -46,14 +51,14 @@ Record every write basis in the final report.
 2. Read the root `AGENTS.md` and other project instructions for a rule that excludes the module from fractal writes, then record the module's write basis. Complete when it is `requested`, or when `excluded` is reported and the run stops.
 3. Read the root and nearest ancestor `AGENTS.md`, the local manifest if present, relevant code and tests, nearby docs, and overlapping project skills. Read `references/extraction-protocol.md` for evidence and field extraction rules. Complete when every proposed claim has a source or is excluded.
 4. If ownership, durable constraints, or terminology remain direction-changing and unresolved, read `references/interaction-protocol.md` and ask one blocking question with a recommendation. Complete when writing is safe or the module is marked blocked.
-5. Read `../fractal-sync/references/protocol/level2.md`, the Level 2 protocol in the sibling `fractal-sync` skill, for the manifest schema, Section Authority, and hard rules. Create or update `<module-directory>/AGENTS.md` with them. Complete when the manifest describes current ownership without inventing intent.
+5. Read `../fractal-sync/references/protocol/level2.md`, the Level 2 protocol in the sibling `fractal-sync` skill, for the manifest schema, Section Authority, and hard rules. Create or update `<module-directory>/AGENTS.md` with them. Complete when every contract is either backed by a code anchor (path or symbol) or recorded as non-code intent; a manifest that only restates code structure is incomplete.
 6. If root `AGENTS.md` exists, add or update only this manifest's `Local Maps` entry. Complete when unrelated root content is unchanged.
 
 ## Project mode
 
 1. Read `references/project-discovery.md` and collect all supported candidate signals. Complete when existing manifests, root navigation, workspace manifests, and semantic module roots have been considered.
 2. Normalize and de-duplicate candidates. Keep nested candidates only when each has independent ownership evidence. Complete when no candidate exists solely because it is a directory.
-3. Confirm the creation set. Existing manifests proceed without confirmation. List every high-confidence candidate that would create or restructure an `AGENTS.md`, with its signals, and ask once which of them to write. A request that names those directories is the confirmation; a whole-project request is not. Complete when every candidate has a recorded write basis.
+3. Confirm the creation set. Default to no creation: write a discovered module only when its basis is `requested`, `confirmed`, or `existing`. Existing manifests proceed without confirmation. List every high-confidence candidate that would create or restructure an `AGENTS.md`, with its signals, and ask once which of them to write. A request that names those directories is the confirmation; a whole-project request is not. Complete when every candidate has a recorded write basis.
 4. Process retained candidates independently with Target mode steps 3 and 5:
    - high confidence and clear contract: refresh the manifest, or create it when its basis is `confirmed`
    - medium confidence: refresh an existing manifest, but do not create one
@@ -63,6 +68,7 @@ Record every write basis in the final report.
 
 ## Write rules
 
+- Prefer a code anchor over prose that restates code. Write prose only for ownership intent, constraints, and vocabulary that code cannot express.
 - If `../fractal-sync/references/protocol/level2.md` is missing, `fractal-sync` is not installed: stop and report it instead of writing a manifest from memory.
 - To restructure an `AGENTS.md` that is not an L2 manifest, add the Level 2 sections and keep its existing content verbatim.
 - A decision conflict is a `decision_drift_signal`, not authority to modify the decision.
