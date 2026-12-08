@@ -2,10 +2,9 @@
 name: "fractal-sync"
 description: "Load after a confirmed code, architecture, or repository-document change to reconcile existing Level 2 constraint manifests, Level 1 navigation, and repository lifecycle, graduate recurring drift into executable gates, and prune dead prose or legacy L3 headers; or when asked for a report-only drift and claim-classification audit. Do not load for bootstrap, bounded-context extraction, or decision lifecycle."
 license: "Apache-2.0"
-disable-model-invocation: true
 metadata:
   author: "yaukwan"
-  version: "3.0"
+  version: "3.1"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 

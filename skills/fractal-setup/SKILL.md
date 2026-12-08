@@ -2,9 +2,10 @@
 name: "fractal-setup"
 description: "Load when bootstrapping a project's fractal `docs/` layout or adding the fractal domain-language bridge to `docs/agents/domain.md`. Do not load for audits, `AGENTS.md` filling, code/document synchronization, or external skill overrides."
 license: "Apache-2.0"
+disable-model-invocation: true
 metadata:
   author: "yaukwan"
-  version: "2.3"
+  version: "2.4"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 

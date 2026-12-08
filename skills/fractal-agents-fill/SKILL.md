@@ -2,10 +2,9 @@
 name: "fractal-agents-fill"
 description: "Load when extracting, creating, refreshing, or migrating sparse Level 2 `AGENTS.md` constraint files for a bounded context or project, keeping only irreducible local invariants, external quirks, exceptions, language, or skills that code and automated checks cannot express. Do not load for bootstrap, ordinary code/document synchronization, decision lifecycle, or report-only audits."
 license: "Apache-2.0"
-disable-model-invocation: true
 metadata:
   author: "yaukwan"
-  version: "4.0"
+  version: "4.1"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
