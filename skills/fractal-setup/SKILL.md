@@ -4,7 +4,7 @@ description: "Load when bootstrapping a project's fractal `docs/` layout or addi
 license: "Apache-2.0"
 metadata:
   author: "yaukwan"
-  version: "2.2"
+  version: "2.3"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
@@ -43,7 +43,7 @@ leaves its body as a tombstone at `docs/archive/decisions/{slug}.md`.
 2. Create the five directories above under `docs/` (skip existing).
 3. Add an empty `.gitkeep` to each of the five directories that holds no file at any depth. Leave a directory that already holds a file unchanged.
 4. If the consuming repo uses `docs/agents/domain.md` for external execution-skill guidance, offer the fractal domain-language bridge below.
-5. Report which directories were created, which already existed, and where `.gitkeep` was added. State the next steps: `fractal-agents-fill` creates L2 manifests, and `fractal-sync` adds L3 headers on request.
+5. Report which directories were created, which already existed, and where `.gitkeep` was added. State the next steps: `fractal-agents-fill` creates sparse L2 `AGENTS.md` constraint files only where irreducible non-code constraints exist, and `decision-capture` manages cross-module business-semantic decision skills or mechanical `ENFORCE` gates.
 
 ## Matt Pocock-style domain docs bridge
 
@@ -59,7 +59,7 @@ This is compatibility guidance, not enforcement. It affects skills that read `do
 
 ## Gotchas
 
-- Setup creates no L2 manifest and no L3 header
+- Setup creates no L2 manifest
 - The five lanes are on-demand containers; create them empty and never pre-populate a lane that no real document needs
 - Do not run in non-project directories (e.g. home, tmp)
 - `docs/decisions/` is intentionally absent — decisions live as `.agents/skills/decision-*/`, and retired ones as `docs/archive/decisions/{slug}.md` tombstones

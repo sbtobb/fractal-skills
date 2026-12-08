@@ -3,7 +3,7 @@
 
 ## Project
 - Phase: skill-source-maintenance
-- Last Reviewed: 2026-11-12
+- Last Reviewed: 2026-12-08
 - Primary Domains: skill source files, skill packaging, repo documentation
 
 ## Topology
@@ -14,13 +14,13 @@
 
 ## Local Maps
 - `skills/fractal-setup/SKILL.md`: bootstrap authority for the docs layout
-- `skills/fractal-agents-fill/SKILL.md`: target-module and project-wide contract extraction into local `AGENTS.md`, and Level 2 manifest creation
-- `skills/fractal-sync/SKILL.md`: bidirectional code/document synchronization, report-only drift checks, Level 1/2/3 semantics and write eligibility, and repository lifecycle
-- `skills/decision-capture/SKILL.md`: decision lifecycle, authority split, decision skill shape (single-topic or index + `references/`), and retirement by deletion plus tombstone
+- `skills/fractal-agents-fill/SKILL.md`: sparse bounded-context extraction, creation, refresh, and legacy migration of Level 2 `## Constraints` `AGENTS.md` files
+- `skills/fractal-sync/SKILL.md`: Level 1/2 reconciliation, drift-to-gate escalation, dead-prose and legacy L2/L3 pruning, report-only audits, and repository lifecycle
+- `skills/decision-capture/SKILL.md`: decision lifecycle, `ENFORCE` machine-check graduation, business-semantic decision skill shape (single-topic or index + `references/`), and retirement by deletion plus tombstone
 - `skills/to-task-specs/SKILL.md`: spec generation and output-destination rules
 - `skills/impl-task-spec/SKILL.md`: spec execution, verified task progress, and execution-state writeback
-- `skills/postmortem/SKILL.md`: bugfix and incident root-cause records
-- `skills/skill-design-guidelines/SKILL.md`: skill authoring, routing, layout, and validation guidance
+- `skills/postmortem/SKILL.md`: reusable bugfix and incident root-cause records with gate-first prevention graduation
+- `skills/skill-design-guidelines/SKILL.md`: skill authoring, 3-way Code-First Gate, prompt-tax and ablation pruning, routing, layout, and validation guidance
 
 ## Global Constraints
 - This repo owns skill source and documentation only; it does not ship installers or user-local installation state.
@@ -29,4 +29,4 @@
 - Do not treat consuming-project `.agents/skills/` as repo-owned output.
 
 ## Active Context
-- `skills/fractal-agents-fill/`: source authority for target-module and project-wide contract extraction
+- `skills/fractal-sync/`: Level 1/2 constraints-first protocol, drift-to-gate escalation, and legacy L2/L3 pruning

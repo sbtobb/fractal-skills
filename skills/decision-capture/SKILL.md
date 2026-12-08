@@ -4,7 +4,7 @@ description: "Load when checking or changing current design authority in fractal
 license: "Apache-2.0"
 metadata:
   author: "yaukwan"
-  version: "2.4"
+  version: "2.5"
   github: "https://github.com/yaukwan/fractal-skills"
 ---
 
@@ -55,7 +55,7 @@ The read-only actions require neither mutation nor retirement checks.
 | Action | Choose when | Writes | Completion evidence |
 | --- | --- | --- | --- |
 | `CURRENT` | Existing authority is accurate and sufficient. | None | Relevant skills checked; no unresolved drift or competing authority. |
-| `ENFORCE` | The decision is mechanically checkable (naming, format, dependency direction) and needs no prose judgment. | Add or update the machine check (lint rule, test, or generator); record a one-line rationale, no decision skill. | The check fails on violation, and the rationale names where the check lives and the code it constrains. |
+| `ENFORCE` | The decision is mechanically checkable (naming, format, file layout, dependency direction, framework wiring) and needs no prose judgment. | Add or update the machine check (typed API, lint rule, invariant script, or contract test in CI) and record a one-line rationale with no decision skill; if replacing an existing decision skill, also retire it with a tombstone and rewrite references. | The check fails on violation, the rationale names where the check lives and the code it constrains, and any retired skill passes retirement checks. |
 | `CREATE` | Admitted design truth has no existing owner. | Create a decision skill. | New authority covers the confirmed scope. |
 | `UPDATE` | An existing decision's core truth holds but its details need correction. | Update that skill and its routing. | Content and description reflect the confirmed truth. |
 | `SUPERSEDE` | A materially changed decision replaces an existing authority. | Create the successor; retire the old skill with a tombstone; rewrite references. | One active successor; retired references resolve to it. |
@@ -97,7 +97,7 @@ Return:
 ## Boundaries
 
 - Explicit ADR files follow the repository's ADR convention.
-- Lane placement and Level 1/2/3 synchronization belong to `fractal-sync`.
+- Lane placement and Level 1/2 synchronization belong to `fractal-sync`.
 - Root-cause records belong to `postmortem`; task specs belong to `to-task-specs`.
 - Read `references/boundary-with-adjacent-skills.md` when a rejected topic needs another
   home or routing is ambiguous.

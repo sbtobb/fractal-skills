@@ -52,12 +52,12 @@ tags: [bugfix, postmortem]
 - 线上观察
 
 ## Prevention / Follow-ups
-为了避免再次发生，后续要做什么。
-- 增加测试
-- 增加监控
-- 增加校验
-- 改进 review checklist
-- 文档更新
+为了避免再次发生，优先沉淀为可执行门禁，而非仅靠新增散文文档或口头 checklist：
+- 回归测试 / 契约测试（必填优先项）
+- 类型约束 / 编译期检查
+- Lint 规则 / 仓库不变量检查 / CI 门禁
+- 监控与告警
+- 仅当存在无法机械化校验的外部依赖怪癖或不可化约约束时，记录为 L2 `## Constraints` 候选
 
 ## Changed Files
 - path/to/file1

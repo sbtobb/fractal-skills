@@ -4,7 +4,7 @@ description: Load when creating, editing, reviewing, or validating Agent Skills.
 license: Apache-2.0
 metadata:
   author: Alma
-  version: "2.1.0"
+  version: "2.2.0"
   sources: "Perplexity: Designing, Refining, and Maintaining Agent Skills; Matt Pocock: writing-great-skills (MIT)"
 ---
 
@@ -14,11 +14,11 @@ Design skills for stable decisions and execution paths. Outputs can vary with th
 
 ## Code-First Gate
 
-Before writing any prose artifact, answer these questions in order:
+Before writing or keeping any prose artifact, classify every claim in order:
 
-1. Can a type, interface, lint rule, or test express this fact? If yes, change the code and record the code anchor. Do not write prose for it.
-2. If not, is the fact an intent, tradeoff, or boundary that code cannot express? If yes, write the minimum prose and name the code it constrains.
-3. If the text only restates current code, do not write it. Record `code already expresses it` and stop.
+1. **Restates code or types** — do not write it (delete if existing). Record `code already expresses it` and stop.
+2. **Mechanically enforceable** (naming, file layout, imports, dependency direction, schema or config invariants, repeatable defect prevention) — express it as a typed API, compiler check, lint rule, invariant script, or contract/probe test in CI, then delete the prose. Consolidate checks into existing lint, test, or CI entry points and delete obsolete or bypassed checks alongside code changes.
+3. **Irreducible judgment** (cross-file business semantics, external library/vendor quirks, ownership boundaries code cannot express) — candidate to keep; write the minimum prose and name the code or external dependency it constrains.
 
 A document that only restates code structure is incomplete, not a deliverable.
 
@@ -37,8 +37,8 @@ Otherwise, use project documentation, code, or the base model.
 Identify the target harness, task class, invocation branches, competing skills, and expected result.
 Choose the invocation mode:
 
-- **Model-invoked**: The description supports agent discovery.
-- **User-invoked**: Use only when the harness can exclude the skill from model discovery.
+- **Model-invoked**: The description supports agent discovery. Keep active model-invoked skills sparse because every description pays a per-turn system-prompt token tax.
+- **User-invoked**: Use `disable-model-invocation: true` (when the harness supports it) for workflow, maintenance, or bulk-mutation skills that should never self-trigger and would otherwise burn per-turn prompt tokens at 0% open rate.
 
 Require `SKILL.md` with valid `name` and `description` frontmatter under the Agent Skills specification.
 Verify harness support before using nonstandard controls, such as `disable-model-invocation` or external policy files.
@@ -111,7 +111,7 @@ Completion criterion: Each case has an observed result or an explicit walkthroug
 
 Apply the token cost review below.
 Remove stale rules.
-Remove any instruction whose removal leaves observed behavior unchanged; treat ablation on representative tasks as the admission test.
+Treat blinded ablation on representative real tasks as the admission test for surviving prose: pre-register a prune threshold, compare full instructions vs domain-only vs minimal baseline across isolated replicates, audit transcripts for actual file-read rates (not just system-prompt presence), grade blinded diffs and built artifacts, and delete instructions or skills that go unread or fail the threshold. Convert recurring failure modes into tests or lints, not new prose.
 
 State the required behavior.
 Retain prohibitions for hard guardrails, paired with the required alternative.

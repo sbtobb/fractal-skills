@@ -14,8 +14,9 @@ The `description` field is a **routing trigger** — it tells an agent *when to 
 not *what the skill contains*. Start with `Load when...` and use agent-task language.
 Add a `Do not load for...` boundary only for a plausible adjacent misroute.
 
-Any description that reaches the routing list is a **live authority claim**. Never carry a
-lifecycle marker in the description.
+Any description that reaches the routing list is a **live authority claim** and pays a
+per-turn system-prompt token tax. Never carry a lifecycle marker in the description, and
+retire any skill whose rules can be replaced by a machine check (`ENFORCE`).
 
 ### Priority
 

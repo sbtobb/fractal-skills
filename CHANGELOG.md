@@ -6,6 +6,43 @@ All notable changes to the fractal-skills collection are documented here.
 
 ## [Unreleased]
 
+### two-layer constraints-first protocol and L3 retirement (breaking)
+
+Refactored Fractal Skills based on empirical ablation evidence: retired source-file L3 headers, simplified L2 manifests to sparse bounded-context `## Constraints`, and re-centered synchronization around 3-way claim classification, drift-to-gate escalation, and dead-prose pruning.
+
+#### fractal-sync (2.5 → 3.0)
+
+- Retired Level 3 file headers: removed `references/protocol/level3.md` and stopped creating or maintaining `[INPUT]/[OUTPUT]/[ROLE]` headers. Legacy L3 headers on affected paths are stripped during sync (graduating real invariants to gates or L2 `Constraints`) or flagged in report-only mode.
+- Redefined Level 2 schema (`references/protocol/level2.md`): `## Constraints` is the only required section (optional: `Exceptions`, `Language`, `Skills`). Disallowed `## Scope`, `## Members`, `## Docs`, and placeholder constraints; L2 manifests are now recognized by `## Constraints`.
+- Re-centered sync and report-only audits around the 3-way Claim Classification (`restates-code` → delete, `mechanically-enforceable` → graduate into consolidated CI/lint/type/test gate and delete prose, `irreducible-judgment` → keep concise anchored prose). Empty pruned L2 manifests are deleted alongside their root `Local Maps` entry.
+- Updated `references/protocol/level1.md`, `references/lifecycle.md`, and `references/frontmatter.md` to match the two-layer constraints-first model.
+
+#### fractal-agents-fill (3.4 → 4.0)
+
+- Aligned extraction and Project mode discovery with sparse bounded-context `## Constraints` manifests (`## Scope`, `## Members`, `## Docs`, and placeholder lines removed).
+- Added the 3-way claim filter: drops code-restating facts, diverts mechanically enforceable rules to `Gate candidates`, and skips creating a manifest (`skip-no-constraints`) when a bounded context has zero irreducible non-code constraints.
+- Added legacy migration (`migrate`) and empty-manifest pruning (`prune` / `prune-candidate`) for existing non-root `AGENTS.md` files containing `Scope`, `Members`, or `Docs`.
+
+#### decision-capture (2.4 → 2.5)
+
+- Tightened admission (`references/authority-rules.md`, `assets/decision-review-checklist.md`) to reserve prose decision skills for cross-file business semantics that cannot be linted, rejecting structural/file-layout/framework-wiring conventions in favor of `ENFORCE`.
+- Extended `ENFORCE` to also retire an existing decision skill (with tombstone and reference rewrite) when its rules graduate into a machine check.
+- Documented per-turn system-prompt token tax for active routing descriptions (`references/skill-sync-rules.md`).
+
+#### postmortem (1.6 → 2.0)
+
+- Removed L2 `## Docs` retrieval links from `SKILL.md` and `references/naming-and-placement.md`.
+- Replaced retrieval-link indexing with prevention graduation: prioritize regression tests, type constraints, and lint/CI gates over prose; flag only irreducible non-mechanizable quirks as L2 `## Constraints` candidates.
+
+#### fractal-setup (2.2 → 2.3)
+
+- Removed L3 header references and aligned next-step guidance with sparse L2 `## Constraints` and `decision-capture` `ENFORCE`.
+
+#### skill-design-guidelines (2.1.0 → 2.2.0)
+
+- Upgraded `Code-First Gate` to the canonical 3-way Claim Classification with gate consolidation and anti-rot rules.
+- Added prompt-tax guidance for `disable-model-invocation: true` on workflow/maintenance skills and formalized blinded ablation admission criteria (pre-registered threshold, isolated replicates, transcript read-rate audit, blinded diff/artifact grading).
+
 ### code-first skill contracts (behavior change)
 
 Shift the skills from producing prose authority parallel to code toward code-anchored contracts and machine checks, so future agents stop writing documents that drift.

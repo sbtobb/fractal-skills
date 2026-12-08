@@ -1,25 +1,25 @@
 # Blocking Interaction Protocol
 
-Use this only when evidence cannot safely settle module ownership, a durable constraint, or domain language.
+Use this only when evidence cannot safely settle an irreducible local constraint, external quirk, or domain term.
 
 ## Before asking
 
-Check code, tests, the nearest manifests, relevant project skills, nearby docs, and settled conversation context. Observable facts should be resolved from the repository.
+Check code, tests, lint/CI invariant checks, nearest manifests, relevant project skills, nearby docs, and settled conversation context. Observable facts and mechanically enforceable rules should be resolved without asking.
 
 ## Ask one blocking question
 
 Ask one focused question with:
 
 - the conflicting evidence
-- the contract wording each answer would produce
+- the constraint wording (or gate recommendation) each answer would produce
 - a recommended answer and reason
 
 Useful forms:
 
-> I read this directory as the long-term owner of **X**, while **Y** appears to be an integration edge. I recommend recording only **X** in Scope because the public entry point and current decision both place **Y** elsewhere. Is that current truth?
+> The existing manifest forbids **X**, but current code breaks **X** and no lint or test enforces it. I recommend keeping **X** as an irreducible constraint (or graduating it to a CI check) rather than silently deleting it. Is **X** still intended truth?
 
-> The existing manifest preserves contract **A**, but the current decision requires **B**. I recommend blocking this manifest and recording a `decision_drift_signal` until authority is resolved. Agreed?
+> The existing manifest preserves local constraint **A**, but decision skill `decision-billing` requires **B**. I recommend blocking this manifest and recording a `decision_drift_signal` until authority is resolved. Agreed?
 
-> Code uses **account** for two objects, while the current decision defines this module's term as **customer account**. I recommend the precise term and excluding the ambiguous synonym. Is that intended language?
+> Code uses **account** for two objects, while the current decision defines this bounded context's term as **customer account**. I recommend recording the precise term in `## Language` and excluding the ambiguous synonym. Is that intended language?
 
-The user may answer `skip` to leave the claim unwritten or `done` to stop questioning and report the module as blocked. Do not continue detail questions after the direction is safe.
+The user may answer `skip` to leave the claim unwritten or `done` to stop questioning and report the bounded context as blocked. Do not continue detail questions after the direction is safe.

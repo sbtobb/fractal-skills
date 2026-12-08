@@ -22,7 +22,7 @@ Design decisions live at `.agents/skills/decision-{slug}/` and are managed by `d
 
 ## Archive Rule
 
-归档时保留：
+When archiving a document, record:
 - death date
 - reason
 - replacement
@@ -32,7 +32,8 @@ When moving a document into `docs/archive/`, update active indexes and leave a t
 
 ## AGENTS.md Rule
 
-- `AGENTS.md` 只描述 current state。
-- 不往 root 或 local `AGENTS.md` 追加 dated history。
-- 没有强约定时，不要新增 `Dependencies` 或 `Review Triggers`。
-- 更新 section，不要把整个文件当 append-only 日志。
+- `AGENTS.md` describes current state only.
+- Do not append dated history to root or local `AGENTS.md`.
+- Do not add `Dependencies` or `Review Triggers` unless the repository has an explicit convention that consumes them.
+- Do not keep `Scope`, `Members`, or `Docs` in nested `AGENTS.md` files; delete empty L2 files rather than maintaining boilerplate.
+- Update sections in place rather than treating the file as an append-only log.

@@ -4,8 +4,9 @@ Apply the rules in `SKILL.md` before shipping or merging a skill.
 
 ## Contract
 
+- [ ] Every prose claim passes the 3-way Code-First Gate (not restating code/types, not mechanically enforceable).
 - [ ] The skill addresses a behavior, knowledge, or helper need.
-- [ ] The harness supports the invocation mode and nonstandard controls.
+- [ ] The harness supports the invocation mode and nonstandard controls (`disable-model-invocation: true` for workflow/maintenance skills that should not pay per-turn prompt tax).
 - [ ] Each branch has one owner and an expected result.
 
 ## Description

@@ -1,6 +1,6 @@
 # Repository Frontmatter Convention
 
-推荐用于仓库文档：
+Recommended for new repository documents under `docs/`:
 
 ```yaml
 ---
@@ -12,7 +12,7 @@ related:
 ---
 ```
 
-可选扩展字段：
+Optional extension fields:
 
 ```yaml
 owners: [@owner]
@@ -28,11 +28,11 @@ changelog:
 
 ## Rules
 
-- 只把最小必要字段当成协议核心
-- 本约定在新建文档时应用；不为对齐约定而改写已有文档的 frontmatter
-- Postmortem 的 frontmatter 以 `postmortem` skill 的模板为准，不套用上面的字段集
-- `status` 值由产出 skill 定义；公共协议只规定字段形状
-- 扩展字段可以按需追加，不要求全仓统一全量出现
-- 历史记录优先进入 `changelog`，不要塞进 `AGENTS.md` 或 file header
-- 用相对路径
-- 若目标系统只允许最小 frontmatter，就缩减到其要求的最小集合
+- Treat only the minimal required fields as protocol core.
+- Apply this convention when creating new documents; do not rewrite existing documents' frontmatter merely to normalize them.
+- Postmortem frontmatter follows the `postmortem` skill template instead of the fields above.
+- `status` values are defined by the producing skill; the shared protocol defines only field shape.
+- Add extension fields only when needed; do not require them repository-wide.
+- Keep change history in `changelog` or git history, never inside `AGENTS.md`.
+- Use relative paths.
+- When a target system accepts only a minimal frontmatter subset, shrink to that subset.
